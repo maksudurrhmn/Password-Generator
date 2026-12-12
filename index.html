@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generate secure random passwords with customizable length and character options."
+    />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>Password Generator</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>Password Generator</h1>
+
+      <div class="input-box">
+        <input
+          class="pass-box"
+          type="text"
+          placeholder="Your password"
+          readonly
+          autocomplete="off"
+          aria-label="Generated password"
+        />
+
+        <button
+          class="copy-btn"
+          type="button"
+          aria-label="Copy password"
+          title="Copy password"
+          disabled
+        >
+          <span class="material-symbols-outlined" aria-hidden="true"> content_copy </span>
+        </button>
+      </div>
+
+      <div class="row">
+        <label for="passwordLength">Password length</label>
+        <span id="sliderValue">8</span>
+      </div>
+
+      <input id="passwordLength" class="input-range" type="range" min="1" max="30" value="8" />
+
+      <fieldset class="options">
+        <legend>Password options</legend>
+
+        <div class="row">
+          <label for="lowercase"> Include Lowercase Letters (a-z) </label>
+          <input id="lowercase" type="checkbox" name="lowercase" checked />
+        </div>
+
+        <div class="row">
+          <label for="uppercase"> Include Uppercase Letters (A-Z) </label>
+          <input id="uppercase" type="checkbox" name="uppercase" checked />
+        </div>
+
+        <div class="row">
+          <label for="number">Include Numbers (0-9)</label>
+          <input id="number" type="checkbox" name="number" checked />
+        </div>
+
+        <div class="row">
+          <label for="symbols">Include Symbols (@-*)</label>
+          <input id="symbols" type="checkbox" name="symbols" checked />
+        </div>
+      </fieldset>
+
+      <button class="genBtn" type="button">Generate Password</button>
+
+      <p class="message" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

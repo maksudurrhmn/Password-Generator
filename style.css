@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+:root {
+  --primary: #2c619e;
+  --primary-hover: #0066ff;
+  --white: #ffffff;
+  --dark: #222222;
+  --border: rgba(255, 255, 255, 0.7);
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(to right bottom, #ffa585, #45c5d8);
+  color: var(--white);
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.container h1 {
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.input-box {
+  position: relative;
+  width: 100%;
+}
+
+.pass-box {
+  width: 100%;
+  padding: 0.9rem 3rem 0.9rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  outline: none;
+  background: var(--white);
+  color: var(--dark);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-overflow: ellipsis;
+}
+
+.pass-box:focus {
+  border-color: var(--primary);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.copy-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.copy-btn .material-symbols-outlined {
+  font-size: 1.4rem;
+}
+
+.copy-btn:hover {
+  color: var(--primary-hover);
+}
+
+.copy-btn:focus-visible,
+.genBtn:focus-visible,
+.input-range:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 3px;
+}
+
+.input-range {
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 0.7rem;
+}
+
+.row label,
+.row p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.row input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+#sliderValue {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.options {
+  border: none;
+  margin-block: 0.5rem;
+}
+
+.options legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.genBtn {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 0.7rem;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.genBtn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.genBtn:active {
+  transform: translateY(0);
+}
+
+.message {
+  min-height: 1.2rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--white);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+  }
+
+  .container {
+    padding: 1.5rem;
+  }
+
+  .row label,
+  .row p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
