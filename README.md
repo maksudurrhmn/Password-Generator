@@ -44,7 +44,7 @@ Password-Generator/
 
 ## 🌐 Live Demo
 
-Coming soon!
+[Try Password Generator](https://maksudurrhmn.github.io/Password-Generator/)
 
 ## 👨‍💻 Author
 
